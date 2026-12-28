@@ -1,28 +1,23 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
+*.venv/
 .venv/
 venv/
-env/
-.pytest_cache/
-
-# Environment variables
 .env
-.env.*
 
-# SQLite databases
-*.db
+# SQLite local DB
+backend/hivechain.db
 *.db-journal
 *.db-wal
 *.db-shm
 
-# Node / Frontend (future)
-node_modules/
-dist/
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
 
-# OS / IDE
+# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
