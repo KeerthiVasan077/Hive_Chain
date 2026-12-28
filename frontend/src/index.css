@@ -94,3 +94,41 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(245, 158, 11, 0.45);
 }
+
+/* React Flow Obsidian Theme Overrides */
+.react-flow__controls {
+  border: 1px solid rgba(245, 158, 11, 0.2) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8) !important;
+}
+
+.react-flow__controls-button {
+  background: rgba(18, 22, 32, 0.92) !important;
+  border-bottom: 1px solid rgba(245, 158, 11, 0.14) !important;
+  fill: #fcd34d !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+
+.react-flow__minimap {
+  background: rgba(12, 15, 23, 0.92) !important;
+  border: 1px solid rgba(245, 158, 11, 0.2) !important;
+  border-radius: 12px !important;
+}
+
+.react-flow__edge-textbg {
+  fill: #0d1018 !important;
+}
+
+.react-flow__edge-text {
+  fill: #fef3c7 !important;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 10px !important;
+}
+
+.react-flow__attribution {
+  display: none !important;
+}
