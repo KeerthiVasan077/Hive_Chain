@@ -26,9 +26,9 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Overview & Integrity', icon: LayoutDashboard },
   { to: '/hive-health', label: 'AI Hive Health', icon: Activity },
   { to: '/quality-trade', label: 'Lab Quality & Trade', icon: FlaskConical },
-  { to: '/lineage', label: 'Lineage Graph', badge: 'P4', icon: GitBranch },
-  { to: '/fraud', label: 'Fraud Watchdog', badge: 'P4', icon: ShieldAlert },
-  { to: '/passport', label: 'Consumer Passport', badge: 'P5', icon: QrCode },
+  { to: '/lineage', label: 'Lineage Graph', icon: GitBranch },
+  { to: '/fraud', label: 'Fraud Watchdog', icon: ShieldAlert },
+  { to: '/passport', label: 'Consumer Passport', icon: QrCode },
 ];
 
 interface LayoutProps {
