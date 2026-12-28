@@ -224,6 +224,66 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+export interface BlendRequest {
+  inputs: ParentBatchContribution[];
+  batch_code: string;
+  output_weight_kg: number;
+  processing_date: string;
+  owner_id: number;
+  floral_source?: string;
+}
+
+export interface BlendResponse {
+  batch: Batch;
+  mass_balance: {
+    input_sum_kg: number;
+    output_weight_kg: number;
+    valid: boolean;
+  };
+  alerts: FraudAlert[];
+  ledger_block_index: number;
+}
+
+export interface SplitRequest {
+  batch_code: string;
+  jar_count: number;
+  jar_weight_g?: number;
+  token_prefix?: string;
+}
+
+export interface SplitResponse {
+  batch_code: string;
+  jar_count: number;
+  jar_weight_g: number;
+  qr_codes: Array<{
+    id: number;
+    qr_token: string;
+    batch_code: string;
+    jar_weight_g: number;
+    scan_count: number;
+    last_scan_city: string | null;
+    last_scan_at: string | null;
+    status: QRStatus;
+  }>;
+  alerts: FraudAlert[];
+  ledger_block_index: number;
+}
+
+export interface QRScanResponse {
+  qr_tag: {
+    id: number;
+    qr_token: string;
+    batch_code: string;
+    jar_weight_g: number;
+    scan_count: number;
+    last_scan_city: string | null;
+    last_scan_at: string | null;
+    status: QRStatus;
+  };
+  cloned_detected: boolean;
+  alert: FraudAlert | null;
+}
+
 export const api = {
   health: () => request<{ status: string; service: string }>('/health'),
   verifyLedger: () => request<LedgerVerify>('/ledger/verify'),
@@ -238,6 +298,21 @@ export const api = {
   getBatches: () => request<Batch[]>('/batches'),
   getBatchLineage: (batchCode: string) =>
     request<LineageGraph>(`/batches/${encodeURIComponent(batchCode)}/lineage`),
+  blendBatches: (payload: BlendRequest) =>
+    request<BlendResponse>('/batches/blend', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  splitBatch: (payload: SplitRequest) =>
+    request<SplitResponse>('/batches/split', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  scanQrCode: (qrToken: string, city: string) =>
+    request<QRScanResponse>(`/qr/${encodeURIComponent(qrToken)}/scan`, {
+      method: 'POST',
+      body: JSON.stringify({ city }),
+    }),
   getLabReports: () => request<LabReport[]>('/lab-reports'),
   getTransactions: () => request<Transaction[]>('/transactions'),
   getAlerts: (params?: { severity?: AlertSeverity; resolved?: boolean }) => {
