@@ -52,6 +52,12 @@ class TransactionSubmit(BaseModel):
     payment_status: PaymentStatus = "ESCROW"
 
 
+@router.get("/lab-reports", response_model=list[LabReportRead])
+def list_lab_reports(db: Session = Depends(get_db)) -> list[LabReport]:
+    """List all lab reports ordered by most recent test date."""
+    return db.query(LabReport).order_by(LabReport.tested_at.desc(), LabReport.id.desc()).all()
+
+
 @router.post("/lab-reports")
 def submit_lab_report(
     payload: LabReportSubmit,
